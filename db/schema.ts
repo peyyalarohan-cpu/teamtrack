@@ -1,0 +1,10 @@
+import { sqliteTable, text, integer } from 'drizzle-orm/sqlite-core';
+export const settings=sqliteTable('settings',{id:integer('id').primaryKey(),enabled:integer('enabled').notNull().default(1),message:text('message').notNull(),changedBy:text('changed_by'),changedAt:text('changed_at')});
+export const users=sqliteTable('users',{id:text('id').primaryKey(),email:text('email').notNull().unique(),name:text('name').notNull(),role:text('role').notNull()});
+export const projects=sqliteTable('projects',{id:text('id').primaryKey(),name:text('name').notNull()});
+export const issues=sqliteTable('issues',{id:text('id').primaryKey(),title:text('title').notNull(),description:text('description').notNull(),url:text('url'),projectId:text('project_id').notNull(),priority:text('priority').notNull(),status:text('status').notNull(),assignee:text('assignee'),creator:text('creator').notNull(),createdAt:text('created_at').notNull(),completedAt:text('completed_at')});
+export const comments=sqliteTable('comments',{id:text('id').primaryKey(),issueId:text('issue_id').notNull(),author:text('author').notNull(),body:text('body').notNull(),createdAt:text('created_at').notNull()});
+export const history=sqliteTable('history',{id:text('id').primaryKey(),actor:text('actor').notNull(),action:text('action').notNull(),createdAt:text('created_at').notNull()});
+export const credentials=sqliteTable('credentials',{userId:text('user_id').primaryKey(),username:text('username').notNull().unique(),passwordHash:text('password_hash').notNull(),mustChange:integer('must_change').notNull().default(1)});
+export const sessions=sqliteTable('sessions',{tokenHash:text('token_hash').primaryKey(),userId:text('user_id').notNull(),expiresAt:integer('expires_at').notNull()});
+export const loginLimits=sqliteTable('login_limits',{key:text('key').primaryKey(),attempts:integer('attempts').notNull(),resetAt:integer('reset_at').notNull()});
